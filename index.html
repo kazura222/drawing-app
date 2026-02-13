@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绘画涂鸦应用</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🎨 创意画板</h1>
+            <p>释放你的创造力</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="toolbar">
+                <div class="tool-section">
+                    <h3>工具</h3>
+                    <div class="tool-buttons">
+                        <button id="brush-tool" class="tool-btn active" title="画笔">
+                            <span class="icon">🖌️</span>
+                            <span>画笔</span>
+                        </button>
+                        <button id="eraser-tool" class="tool-btn" title="橡皮擦">
+                            <span class="icon">🧼</span>
+                            <span>橡皮擦</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>颜色</h3>
+                    <div class="color-palette">
+                        <button class="color-btn active" data-color="#000000" style="background: #000000"></button>
+                        <button class="color-btn" data-color="#ff0000" style="background: #ff0000"></button>
+                        <button class="color-btn" data-color="#00ff00" style="background: #00ff00"></button>
+                        <button class="color-btn" data-color="#0000ff" style="background: #0000ff"></button>
+                        <button class="color-btn" data-color="#ffff00" style="background: #ffff00"></button>
+                        <button class="color-btn" data-color="#ff00ff" style="background: #ff00ff"></button>
+                        <button class="color-btn" data-color="#00ffff" style="background: #00ffff"></button>
+                        <button class="color-btn" data-color="#ffa500" style="background: #ffa500"></button>
+                        <button class="color-btn" data-color="#800080" style="background: #800080"></button>
+                        <button class="color-btn" data-color="#ffc0cb" style="background: #ffc0cb"></button>
+                        <button class="color-btn" data-color="#a52a2a" style="background: #a52a2a"></button>
+                        <button class="color-btn" data-color="#808080" style="background: #808080"></button>
+                    </div>
+                    <div class="custom-color">
+                        <input type="color" id="color-picker" value="#000000">
+                        <label for="color-picker">自定义颜色</label>
+                    </div>
+                </div>
+
+                <div class="tool-section">
+                    <h3>画笔大小</h3>
+                    <div class="size-slider">
+                        <input type="range" id="brush-size" min="1" max="50" value="5">
+                        <div class="size-preview">
+                            <div id="size-circle" class="size-circle"></div>
+                            <span id="size-value">5px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-section actions">
+                    <h3>操作</h3>
+                    <button id="clear-canvas" class="action-btn danger">
+                        <span class="icon">🗑️</span>
+                        <span>清空画布</span>
+                    </button>
+                    <button id="save-image" class="action-btn primary">
+                        <span class="icon">💾</span>
+                        <span>保存作品</span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="canvas-area">
+                <div class="canvas-wrapper">
+                    <canvas id="drawing-canvas"></canvas>
+                </div>
+                <div class="canvas-info">
+                    <span>🖱️ 左键绘画 | 右键橡皮擦</span>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
